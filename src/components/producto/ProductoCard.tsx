@@ -34,6 +34,7 @@ export function ProductoCard({
             fill
             className="producto-card__image"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            loading="eager"
           />
           {!producto.disponible && (
             <div className="producto-card__badge producto-card__badge--agotado">
