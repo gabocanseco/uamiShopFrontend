@@ -1,12 +1,18 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useCarritoStore } from '@/store/carrito';
 
 export function Header() {
   const { carrito } = useCarritoStore();
-  const totalItems =
-    carrito?.items?.reduce((sum, item) => sum + item.cantidad, 0) || 0;
+  const [totalItems, setTotalItems] = useState(0);
+
+  useEffect(() => {
+    const items =
+      carrito?.items?.reduce((sum, item) => sum + item.cantidad, 0) || 0;
+    setTotalItems(items);
+  }, [carrito?.items]);
 
   return (
     <header className="header">
@@ -21,6 +27,9 @@ export function Header() {
           </Link>
           <Link href="/ordenes" className="header__link">
             Mis Pedidos
+          </Link>
+          <Link href="/perfil/estadisticas" className="header__link">
+            Estadísticas
           </Link>
         </nav>
 
